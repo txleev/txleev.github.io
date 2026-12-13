@@ -38,7 +38,7 @@ Menus:
     - identifier: cv
       name: Short CV
       parent: resume
-      url: media/cv_v3_ds.pdf
+      url: media/cv_2026q4_v2.pdf
       weight: 3
 
 
@@ -211,7 +211,7 @@ params:
     button:
       enable: true
       name: "Resume"
-      url: media/cv_v3_ds.pdf
+      url: media/cv_2026q4_v2.pdf
       download: false
       newPage: true
     socialLinks:
