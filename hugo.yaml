@@ -1,0 +1,856 @@
+baseURL: "https://txleev.github.io"
+languageCode: "en-us"
+title: "Nursultan Tuleev"
+theme: hugo-profile
+
+outputs:
+  home:
+    - "HTML"
+    - "RSS"
+    - "JSON"
+  page:
+    - "HTML"
+    - "RSS"
+
+# Paginate: 3
+enableRobotsTXT: true
+# disqusShortname: your-disqus-shortname
+# googleAnalytics: G-MEASUREMENT_ID
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+
+Menus:
+  main:
+    # - identifier: blog
+    #   name: Blog
+    #   title: Blog posts
+    #   url: /blogs
+    #   weight: 1
+
+
+    - identifier: resume
+      name: Resume
+      weight: 5
+    
+    - identifier: cv
+      name: Short CV
+      parent: resume
+      url: media/cv_v3_ds.pdf
+      weight: 3
+
+
+    #Dropdown menu
+
+    # - identifier: dropdown
+    #   title: Example dropdown menu
+    #   name: Dropdown
+    #   weight: 3
+    # - identifier: dropdown1
+    #   title: example dropdown 1
+    #   name: example 1
+    #   url: /#
+    #   parent: dropdown
+    #   weight: 1
+    # - identifier: dropdown2
+    #   title: example dropdown 2
+    #   name: example 2
+    #   url: /#
+    #   parent: dropdown
+    #   weight: 2
+#--------------------------------------------------
+
+    # - identifier: home
+    #   # title: Home
+    #   name: Home
+    #   weight: 1
+
+
+#--------------------------------------------------
+
+    - identifier: experience
+      # title: Example experience
+      name: Experience
+      weight: 4
+
+    - identifier: work_exp
+      # title: example dropdown 1
+      name: Work Experience
+      url: /#experience
+      parent: experience
+      weight: 1
+
+    - identifier: projects_exp
+      # title: example dropdown 2
+      name: Projects
+      url: /#projects
+      parent: experience
+      weight: 2
+    - identifier: ach_exp
+      # title: example dropdown 2
+      name: Achievements
+      url: /#achievements
+      parent: experience
+      weight: 3
+
+#--------------------------------------------------
+
+    - identifier: contacts
+      # title: Example experience
+      name: Contacts
+      weight: 5
+
+    - identifier: email
+      # title: example dropdown 1
+      name: Email
+      url: /#contact
+      parent: contacts
+      weight: 1
+
+    - identifier: github
+      # title: example dropdown 2
+      name: GitHub
+      url: https://github.com/txleev
+      parent: contacts
+      weight: 2
+
+    - identifier: linkedin
+      # title: example dropdown 2
+      name: LinkedIn
+      url: https://www.linkedin.com/in/nursultan-tuleev-9a1bb2198/
+      parent: contacts
+      weight: 3
+
+#--------------------------------------------------
+
+params:
+  title: "Welcome"
+  description: "This is a portfolio website!"
+  # staticPath: ""  # The path to serve the static files from
+  favicon: "media/graffiti.png"
+
+  # Whether to serve bootstrap css and js files from CDN or not. Can be set to true, "css" or "js" to choose between
+  # serving both, only the css, or only the js files through the CDN. Any other value will make so that CDN is not used.
+  # Note the lack of "" in true, it should be of boolean type.
+  useBootstrapCDN: false
+
+  # If you want to load dynamically responsive images from Cloudinary
+  # This requires your images to be uploaded + hosted on Cloudinary
+  # Uncomment and change YOUR_CLOUD_NAME to the Cloud Name in your Cloudinary console
+  # cloudinary_cloud_name: "YOUR_CLOUD_NAME"
+
+  # Whether to add mathjax support on all pages. Alternatively, you can opt-in per page by adding `mathjax: true` in the frontmatter.
+  mathjax: false
+
+  # Whether the fade animations on the home page will be enabled
+  animate: true
+
+  theme:
+    # disableThemeToggle: true
+    defaultTheme: "dark" # light
+
+  font:
+    fontSize: 1rem # default: 1rem
+    fontWeight: 400 # default: 400
+    lineHeight: 1.5 # default: 1.5
+    textAlign: left # default: left
+
+  # color preference
+  # When using hex codes for colors, quotations must be used along with the # sign
+  # color:
+  #   textColor: "#343a40"
+  #   secondaryTextColor: "#6c757d"
+  #   textLinkColor: "#007bff"
+  #   backgroundColor: "#eaedf0"
+  #   secondaryBackgroundColor: "#64ffda1a"
+  #   primaryColor: "#007bff"
+  #   secondaryColor: "#f8f9fa"
+
+  #   darkmode:
+  #     textColor: "#e4e6eb"
+  #     secondaryTextColor: "#b0b3b8"
+  #     textLinkColor: "#ffffff"
+  #     backgroundColor: "#18191a"
+  #     secondaryBackgroundColor: "#212529"
+  #     primaryColor: "#ffffff"
+  #     secondaryColor: "#212529"
+
+  # If you want to customize the menu, you can change it here
+  navbar:
+    align: ms-auto # Left: ms-auto | center: mx-auto | right: me-auto | Default: ms-auto
+    # brandLogo: "/logo.png" # Logo for the brand | default is the favicon variable
+    # showBrandLogo: false # Show brand logo in nav bar | default is true
+    brandName: "Nursultan Tuleev" # Brand name for the brand | default is the title variable
+    disableSearch: true
+    # searchPlaceholder: "Search"
+    stickyNavBar:
+      enable : true
+      showOnScrollUp : false
+    enableSeparator: false
+    menus:
+      disableAbout: false
+      disableExperience: true
+      disableEducation: false
+      disableProjects: true
+      disableAchievements: true
+      disableContact: true
+
+  # Hero
+  hero:
+    enable: true
+    intro: "Hi, my name is"
+    title: "Nursultan."
+    subtitle: "I don't just code. I build solutions."
+    content: "I have little interest in mindlessly churning out lines of code; my passion lies in creating meaningful impact and implementing truly innovative systems. "
+    image: media/dotscollect.gif
+    bottomImage:
+      enable: true
+    # roundImage: true # Make hero image circular | default false
+    button:
+      enable: true
+      name: "Resume"
+      url: media/cv_v3_ds.pdf
+      download: false
+      newPage: true
+    socialLinks:
+      fontAwesomeIcons:
+        - icon: fab fa-github
+          url: https://github.com/txleev
+        - icon: fab fa-linkedin
+          url: https://linkedin.com/in/nursultan-tuleev-9a1bb2198/
+      # customIcons:
+        - icon: fa fa-envelope
+          url: mailto:tuleevnursultan@gmail.com
+
+
+  # About
+  about:
+    enable: true
+    title: "About Me"
+    image: "media/me.jpeg"
+    content: |-
+      I am a Data-Scientist with a passion for Machine Learning and Full-Stack Engineering. With a background in computer science and math, I enjoy solving complex problems and exploring the intersection of technology and innovation.
+
+      I am currently working towards the IBM AI Engineer Professional Certificate, and also on projects related to Neural Networks, LLMs and backend systems, focusing on building efficient, scalable, and user-friendly applications.
+    skills:
+      enable: true
+      title: "Here are a few technologies I've been working with recently:"
+      items:
+        - "TensorFlow"
+        - "Scikit-Learn"
+        - "SQL"
+        - "PyTorch"
+        - "Git"
+        - "Bash"
+        - "React"
+        - "Aiogram"
+        - "Django"
+        - "Docker"
+
+  # Experience
+  experience:
+    enable: true
+    # title: "Custom Name"
+    items:
+
+      - company: "Vertis"
+        companyUrl: "https://vertis.com"
+        jobs:
+          - name: "Quantitative Risk & Pricing Developer (Intern)"
+            date: "March 2026 - Present"
+            content: |
+              At Vertis, I sit at the intersection of software engineering and environmental commodity markets. My role is focused on building the technical infrastructure and mathematical models used to navigate the complexities of carbon pricing and risk management.
+
+              Instead of traditional finance, I apply SWE principles to the green transition—translating climate data and market volatility into robust, scalable code.
+
+              Core Responsibilities:
+                - Engineering Pricing Engines: I design and implement automated tools to price complex environmental assets (such as EUAs and carbon offsets). I focus on writing clean, production-grade code that integrates real-time market feeds with our internal valuation models.
+                - Risk Infrastructure & Automation: I build and maintain data pipelines and backtesting frameworks to quantify market and credit risk. I’ve shifted the workflow from manual spreadsheets to automated Python-based environments, significantly reducing latency in risk reporting.
+                - Full-Stack Optimization: I bridge the gap between "pure" quant research and software delivery, ensuring that our pricing logic is not only mathematically sound but also computationally efficient and integrated via internal APIs.
+
+# --------------------------------------------------------------------------------------------
+
+      - company: "MentalX"
+        companyUrl: "https://www.instagram.com/mentalx.tsi/"
+        jobs:
+          - name: "Co-Founder & Technical Lead"
+            date: "Apr 2024 - Jun 2025"
+            featuredItems:
+              fontAwesomeIcons:
+                - icon: fas fa-link
+                  url: "https://www.instagram.com/mentalx.tsi/"
+                  tooltip: "View the project"
+            content: |
+              MentalX is a multilingual mental health platform designed to provide accessible psychological support through a combination of AI, self-guided tools, and professional consultation. It offers users AI-powered emotional guidance, daily affirmations, self-assessment tests, and the ability to book sessions with licensed psychologists — all in Kyrgyz, Russian, and English. Built with a focus on inclusivity and local impact, MentalX was developed as an official partner of the NGO "SOS Children's Villages".
+
+                As the CTO, I:
+
+                - Designed the system architecture and implemented the backend using Flask with JWT authentication and OpenAI GPT-4 integration
+                - Built a Telegram chatbot (using Aiogram 3.18) supporting multilingual interaction and mental health conversation flows
+                - Developed a psychologist subscription model and API proxy
+                - Integrated SQL Database for user and appointment data storage, with plans for smart booking system integration
+                - Led the frontend prototyping and contributed to MentalX’s business strategy
+
+              Leading the development of MentalX sharpened my full-stack skills, deepened my understanding of AI integration, and gave me real-world experience building socially impactful tech.
+
+# --------------------------------------------------------------------------------------------
+
+      - company: "WeSave"
+        companyUrl: "https://wesaveapp.com"
+        jobs:
+          - name: "Leading Developer"
+            date: "Mar 2025 - Oct 2025"
+            featuredItems:
+              fontAwesomeIcons:
+                - icon: fas fa-link
+                  url: "https://wesaveapp.com"
+                  tooltip: "View the project"
+            content: |
+              WeSave is a cross-platform web app designed to help individuals understand and reduce their household water consumption through smart, AI-driven insights. Users input their basic usage data, and WeSave analyzes it, visualizes distribution via interactive charts, and offers personalized conservation tips powered by GPT-4o. 
+
+                As the main developer, I:
+
+               - Designed and implemented the full-stack architecture
+               - Integrated GPT-4 for personalized water-saving feedback
+               - Implemented secure API handling and visual data reporting
+               - Applied a clean UI based on the WeSave brand aesthetic
+
+# --------------------------------------------------------------------------------------------
+
+      - company: "SEICO"
+        companyUrl: "https://seico.kg"
+        jobs:
+          - name: "IT Systems Analyst"
+            date: "Jul 2024 - Sep 2025"
+            featuredItems:
+              fontAwesomeIcons:
+                - icon: fas fa-link
+                  url: "https://seico.kg"
+                  tooltip: "View the project"
+            content: |
+              SEICO is a non-profit engineering organization focused on community-based infrastructure, energy efficiency, and seismic resilience in Kyrgyzstan.
+
+              As an IT Systems Analyst, I:
+
+              - Built and configured PCs and servers to support project coordination and field operations
+              - Diagnosed and resolved hardware, software, and network issues for staff and engineers
+              - Maintained IT systems for photo-monitoring, data collection, and technical reporting
+              - Helped manage the technical workflows for construction team certification and project documentation
+
+              Working at SEICO gave me hands-on experience in IT infrastructure and showed me how technology can directly support sustainable development and field operations.
+
+# --------------------------------------------------------------------------------------------
+
+      - company: "Altyn-Tuyun"
+        companyUrl: "https://ndita.kg"
+        jobs:
+          - name: "Senior Coordinator"
+            date: "Jan 2021 - Jun 2022"
+            featuredItems:
+              fontAwesomeIcons:
+                - icon: fas fa-link
+                  url: "https://ndita.kg"
+                  tooltip: "View the project"
+            content: |
+              Altyn Tuyun is Kyrgyzstan’s leading institution for youth STEM education and technical creativity. As a Senior Coordinator, I played a key role in delivering hands-on engineering experiences, international competition hosting, and nationwide outreach in STEM.
+
+                Key responsibilities and accomplishments:
+
+                - Mentored over 400 students in coding, robotics, and engineering fundamentals through year-round programs
+                - Led more than 30 workshops on robotics, Python programming, and Chess at tech camps and STEM clubs
+                - Coordinated national and international events, including hosting international olympiads and competitions in science and technology
+                - Collaborated with local and global partners to expand Altyn Tuyun’s reach and impact on youth tech education
+
+                This role deepened my leadership and mentorship skills while contributing to the national mission of empowering youth through practical STEM education.
+
+# --------------------------------------------------------------------------------------------
+
+      - company: "Jalgyz Emessin"
+        companyUrl: "https://www.instagram.com/studlife_tsi/"
+        jobs:
+          - name: "Team Leader"
+            date: "Jan 2021 - Jun 2022"
+            featuredItems:
+              fontAwesomeIcons:
+                - icon: fas fa-link
+                  url: "https://www.instagram.com/studlife_tsi/"
+                  tooltip: "View the project"
+            content: |
+              Jalgyz Emessin (translated as “You Are Not Alone” from Kyrgyz) is a youth-led initiative aimed at supporting vulnerable communities across Kyrgyzstan through creative, social, and volunteer-driven projects.
+
+                As a Team Leader, I:
+
+                - Led a team within a 250-member volunteer club, contributing to large-scale social impact
+                - Organized and executed 10+ initiatives that directly supported over 1,000 people in need
+                - Managed logistics, event planning, and resource coordination for community outreach efforts
+                - Fostered collaboration, strengthened team dynamics, and mentored younger volunteers
+                - Contributed over 800+ hours of volunteer service across humanitarian, educational, and civic projects
+
+                This role sharpened my leadership, coordination, and impact-driven project management skills within a socially engaged youth movement.
+
+# --------------------------------------------------------------------------------------------
+
+      - company: "TSI AUCA College"
+        companyUrl: "https://tsiauca.kg"
+        jobs:
+          - name: "Teaching Assistant"
+            date: "Sep 2022 - Jan 2025"
+            content: |
+              As a peer tutor within the Technical School of Innovation AUCA College, I provided academic support to undergraduate students across technical and foundational subjects.
+
+                As a Tutor, I:
+
+                - Delivered over 80 one-on-one and group sessions in Machine Learning, Calculus, and Academic English
+                - Helped students improve performance on coding assignments, problem sets, and exam preparation
+                - Supported learners from diverse academic backgrounds, including international students and non-CS majors
+                - Created tailored learning plans and exercises, resulting in measurable improvements in grades and confidence
+                - Collaborated with TSI coordinators to track progress and adapt tutoring strategies based on student needs
+
+              This role strengthened my ability to explain complex concepts clearly and adapt to different learning styles — while deepening my own expertise in core subjects.
+
+# --------------------------------------------------------------------------------------------
+
+  # Education
+  education:
+    enable: true
+    # title: "Custom Name"
+    index: false
+    items:
+      # - title: "Master of Business Administration"
+      #   school:
+      #     name: "University of California, Berkeley"
+      #     url: "https://example.org"
+      #   date: "2013 - 2015"
+      #   GPA: "3.8 out of 5.0"
+      #   content: |-
+      #     Extracurricular Activities
+      #       - Lorem ipsum dolor sit amet consectetur adipisicing elit.
+      #       - Tempora esse, eaque delectus nulla quo doloribus itaque expedita alias natus optio totam maxime nihil excepturi velit a animi laborum hic similique.
+      
+      
+# --------------------------------------------------------------------------------------------
+
+      - title: "Eötvös Loránd Tudományegyetem (ELTE)"
+        school:
+          name: "Bachelor of Science in Computer Science"
+          url: "https://www.elte.hu/en/"
+        date: "2025 - 2028"
+        # GPA: "3.4 out of 4.0"
+        content: |
+                - Activities: Data Science Club
+          
+
+        # featuredLink:
+        #   enable: true
+        #   name: "My academic record"
+        #   url: "https://example.com"
+
+# --------------------------------------------------------------------------------------------
+
+      - title: "Technical School of Innovation College AUCA"
+        school:
+          name: "Software Engineering and Social Transformations"
+          url: "https://tsiauca.kg/"
+        date: "2022 - 2025"
+        # GPA: "3.4 out of 4.0"
+        content: |
+            - Secondary Professional Education.
+            - Civic Engagement Diploma (800+ hours of documented community service.)
+          
+
+        # featuredLink:
+        #   enable: true
+        #   name: "My academic record"
+        #   url: "https://example.com"
+
+
+# --------------------------------------------------------------------------------------------
+
+      - title: "Gymnasium-Complex No. 26 with Advanced Studies in French"
+        school:
+          name: "High School"
+          # url: "https://example.org"
+        date: "2013 - 2022"
+        # GPA: "4.35 out of 5.0"
+        content: |
+
+          Awards:
+          - Outstanding knowledge of French
+          - Active contribution to the sports life of the school
+
+        featuredLink:
+          enable: false
+          url: "https://example.com"
+
+  # Achievements
+  achievements:
+    enable: true
+    # title: "Custom Name"
+    items:
+      - title: Central Asia Startup Cup 2025 €5000 EU-Funded Connectivity Project Award
+        content: At the Central Asia Startup Cup, WeSave was selected as one of the 7 winning teams out of 450+ participating, and we proudly received a €5,000 prize from the European Union.
+        url: https://www.linkedin.com/posts/bekaiym-duishenbieva-64008a2bb_startup-womenintech-watertech-ugcPost-7325115610558832640-M0y1?utm_source=share&utm_medium=member_desktop&rcm=ACoAAC5zkgkB4LoNk6J2QtFtOhQXsfRayneTtJQ
+        image: media/5000eu.jpg
+
+
+      - title: Prosperity Cup - Acceleration Program
+        content: The Prosperity Cup is a program by Accelerate Prosperity, An AKDN Initiative, where my team WeSave spent 7 transformative weeks turning an idea into fully-functional impact under the guidance of highly-qualified professionals.
+        image: media/cupphoto.jpg
+        url: https://kg.accelerateprosperity.org/mainen#popup:it23
+
+
+      - title: Kyrgyz National University - Republican Hackathon
+        content: Third place in the Republican Hackathon, where we presented a smart product that implements AI and digital solutions.
+        image: media/knu_cert.png
+        url: https://www.knu.kg/ky/ru/
+
+      - title: Presentation of MentalX project for Ministery of Health of Kyrgyzstan
+        content: An official meeting where we presented MentalX and demonstrated our goals, perspective and partnership with SOS Children's Villages in Bishkek.
+        url: https://www.instagram.com/p/DDKKwsXoWH0/?img_index=1
+        image: media/roundtable.jpg
+
+      - title: Civic Engagement Diploma - 800+ hours of volunteering
+        content: Awarded with the Civic Engagement Diploma for completing 800+ hours of volunteer work.
+        url: media/civic_photo.jpg
+        image: media/civicminor.png
+
+      - title: Bishkek - City Of The Future Hackathon
+        content: Successful completion of the Bishkek - City Of The Future Hackathon, where we presented our project MentalX. Awarded for high level of professionalism, innovation and impactful contribution to tech field.
+        url: https://www.instagram.com/p/DB-ndfvoujM/
+        image: media/groupfuture.jpg
+
+      - title: Startup Nation Hackathon
+        content: Successful completion of the Startup Nation.
+        url: https://www.instagram.com/p/DB-ndfvoujM/
+        image: media/codifhackathon.png
+
+      - title: Bishkek - City Of The Future Hackathon
+        content: Successful completion of the Bishkek - City Of The Future Hackathon.
+        url: media/futurelight.png
+        image: media/futurelight.png
+
+      - title: Altyn Tuyun Certificates
+        content: Click to see all certificates.
+        url: media/altyncert.pdf
+        image: media/altyncert.png
+
+
+      - title: Python for Data Science, AI & Development 
+        content: Data Science Certificate. Click to see.
+        url: https://www.coursera.org/account/accomplishments/verify/G4ZDBJ81YCNI
+        image: media/coursera_whats.png
+
+      - title: Tools for Data Science.
+        content: Data Science Certificate. Click to see.
+        url: https://www.coursera.org/account/accomplishments/verify/7QKXWHNZFHH5
+        image: media/tools_certificate.png
+
+      - title: Generative AI in Data Science.
+        content: Data Science Certificate. Click to see.
+        url: https://www.coursera.org/account/accomplishments/verify/7Z89XAML92N6
+        image: media/genaicert.png
+
+      # - title: Civic Engagement Minor Diploma (800+ hours of volunteering)
+      #   content: Awarded for completing 800+ hours of documented community service and volunteer work.
+      #   url: media/civicminor.png
+      #   image: media/civicminor.png
+
+
+
+  # projects
+  projects:
+    enable: true
+    # title: "Custom Name"
+    items:
+
+
+# --------------------------------------------------------------------------------------------
+
+      - title: YOLO CNN Implementation
+        content: A project where Convolutional Neural Network was used for Simpsons classification task.
+        image: media/yolodemo.jpg
+        featured:
+          # name: Demo
+          # link: https://hugo-profile.netlify.app
+        badges:
+          - "YOLO"
+          - "Deep Learning"
+          - "CNN"
+          - "Neural Networks"
+          - "PyTorch"
+          - "Python"
+        links:
+          # - icon: fa fa-envelope
+          #   url: mailto:?subject=Hugo%20Profile%20Template&body=Check%20it%20out:%20https%3a%2f%2fhugo-profile.netlify.app%2fblog%2fmarkdown-syntax%2f
+          - icon: fab fa-github
+            url: https://github.com/txleev/yolo
+          # - icon: fab fa-twitter
+          #   url: https://twitter.com/intent/tweet?text=Check+it+out:&url=https%3A%2F%2Fgithub.com%2Fgurusabarish%2Fhugo-profile
+
+
+# --------------------------------------------------------------------------------------------
+
+      - title: ResNet50 Fine Tuning
+        content: Using Convolutional Neural Network for shoes classification problem, as well as improving the model using Fine Tuning method.
+        image: media/alexshoe.png
+        # featured:
+        #   name: Demo V2
+        #   link: https://hugo-profile-2.netlify.app
+        badges:
+          - "Deep Learning"
+          - "CNN"
+          - "Neural Networks"
+          - "PyTorch"
+          - "Python"
+        links:
+          - icon: fab fa-github
+            url: https://github.com/txleev/fine-tuning-shoes
+
+# --------------------------------------------------------------------------------------------
+
+      - title: University Guide Bot
+        content: A telegram chatbot that uses Retrieval Augmented Generation for finding requested info about the Kyrgyz National University.
+        image: media/knu.png
+        # featured:
+        #   name: Demo V2
+        #   link: https://hugo-profile-2.netlify.app
+        badges:
+          - "Aiogram"
+          - "AI Integration"
+          - "RAG"
+          - "Python"
+        links:
+          - icon: fab fa-github
+            url: https://github.com/txleev/knu_rag
+# --------------------------------------------------------------------------------------------
+
+
+      - title: WeSave App
+        content: AI-powered app that tracks household water usage via analog meters and promotes conservation through personalized tips and gamified challenges. Requires no smart devices, making it affordable and scalable. 
+        image: media/wesavelogo.jpg
+        badges:
+          - "React"
+          - "Flask"
+          - "JavaScript"
+          - "AI Integration"
+          - "API"
+        links:
+          - icon: fab fa-github
+            url: https://github.com/txleev/wesave_app
+
+# --------------------------------------------------------------------------------------------
+   
+
+      # - title: Apartment Price Prediction Algorithm
+      #   content: A Python project to scrape apartment listings from House.kg, extract key details (rooms, area, floor, address, prices in USD and Kyrgyz Som), and save the results to a CSV file.
+      #   image: media/apartpred.png
+      #   # featured:
+      #   #   name: Demo V2
+      #   #   link: https://hugo-profile-2.netlify.app
+      #   badges:
+      #     - "Machine Learning"
+      #     - "Logistic Regression"
+      #     - "Random Forest"
+      #     - "Python"
+      #     - "BeautifulSoup"
+
+      #   links:
+      #     - icon: fab fa-github
+      #       url: https://github.com/txleev/real_estate_scraping
+
+
+# --------------------------------------------------------------------------------------------
+
+      # - title: Single-Layer Perceptron Implementation
+      #   content: Hand-Written code that explains and utilizes Neural Network with 1 hidden layer.
+      #   image: media/percimage.png
+      #   # featured:
+      #   #   name: Demo V2
+      #   #   link: https://hugo-profile-2.netlify.app
+      #   badges:
+      #     - "Deep Learning"
+      #     - "Neural Networks"
+      #     - "Python"
+      #     - "NumPy"
+      #   links:
+      #     - icon: fab fa-github
+      #       url: https://github.com/txleev/nn_hiddenlayer
+
+# --------------------------------------------------------------------------------------------
+
+      - title: Multi-Layer Neural Network Implementation
+        content: A classic application of multilayer neural networks is image classification, where the goal is to accurately predict the category of an input image. In our case, we are focusing on distinguishing images of cats from other categories.
+        image: media/multiperc.avif
+        # featured:
+        #   name: Demo V2
+        #   link: https://hugo-profile-2.netlify.app
+        badges:
+          - "Deep Learning"
+          - "Neural Networks"
+          - "Python"
+          - "Numpy"
+        links:
+          - icon: fab fa-github
+            url: https://github.com/txleev/multilayer_nn
+
+
+
+
+
+# --------------------------------------------------------------------------------------------
+
+
+      - title: MentalX AI Chatbot
+        content: GPT-4o powered mental health chatbot, who supports those in need, as well as guiding them towards professionals.
+        image: media/mentalxlogo.png
+        # featured:
+        #   name: Demo
+        #   link: https://django-converter.herokuapp.com
+        badges:
+          - "Aiogram"
+          - "SQL"
+          - "Python"
+          - "AI Integration"
+          - "API"
+        links:
+          - icon: fab fa-github
+            url: https://github.com/txleev/tg_bot_share
+
+
+# --------------------------------------------------------------------------------------------
+
+
+
+      - title: Student Grade Prediction Model
+        content: This project contains CatBoost model training, which will later on be used for predicting student's grade by their habits, lifestyle, activities, and other attributes. The code is based on mostly hand-written functions.
+        image: media/gradepred.jpg
+        # featured:
+        #   name: Demo V2
+        #   link: https://hugo-profile-2.netlify.app
+        badges:
+          - "Gradient Boost"
+          - "Sklearn"
+          - "Pandas"
+          - "XGB"
+          - "NumPy"
+        links:
+          - icon: fab fa-github
+            url: https://github.com/txleev/gradeprediction
+
+# --------------------------------------------------------------------------------------------
+
+
+      - title: Car listing analysis
+        content: A project where detailed analysis of all the car listings on mashina.kg was done. By using tools such as BeautifulSoup, SQL, Flask, Pandas, etc, we extracted useful insights and revealed hidden patterns.
+        image: media/bs4image.png
+        # featured:
+        #   name: Demo V2
+        #   link: https://hugo-profile-2.netlify.app
+        badges:
+          - "SQL"
+          - "Flask"
+          - "Pandas"
+          - "BeautifulSoup"
+        links:
+          - icon: fab fa-github
+            url: https://github.com/txleev/caranalysis
+
+# --------------------------------------------------------------------------------------------
+      - title: Car Price Prediction Project
+        content: A Python project for scraping car listings from Mashina.kg, preprocessing data, building regression models to predict car prices, and interpreting model outputs.
+        image: media/carpred.png
+        # featured:
+        #   name: Demo V2
+        #   link: https://hugo-profile-2.netlify.app
+        badges:
+          - "Machine Learning"
+          - "Logistic Regression"
+          - "Random Forest"
+          - "Python"
+          - "BeautifulSoup"
+        links:
+          - icon: fab fa-github
+            url: https://github.com/txleev/car_prediction
+# --------------------------------------------------------------------------------------------
+
+      # - title: API Retrieval for Users Page
+      #   content: In this project, using API, React+Vite, Tailwind and Javascript, I made a social media template for users, each with their own page and personal details.
+      #   image: media/userpage.jpg
+      #   # featured:
+      #   #   name: Demo V2
+      #   #   link: https://hugo-profile-2.netlify.app
+      #   badges:
+      #     - "React"
+      #     - "JavaScript"
+      #     - "Vite"
+      #     - "Tailwind"
+      #     - "API"
+      #   links:
+      #     - icon: fab fa-github
+      #       url: https://github.com/txleev/users-page
+
+
+
+
+
+
+
+
+  #Contact
+  contact:
+    enable: true
+    # title: "Custom Name"
+    content: My inbox is always open. Whether you have a question or just want to say hi, I’ll try my best to get back to you!
+    btnName: Mail me
+    btnLink: mailto:tuleevnursultan@gmail.com
+    formspree:
+      enable: true # `contact.email` value will be ignored
+      formId: xvgzbqky # Take it from your form's endpoint, like 'https://formspree.io/f/abcdefgh'
+      emailCaption: "Enter your email address"
+      messageCaption: "Enter your message here"
+      messageRows: 3
+
+  footer:
+    recentPosts:
+      path: "blogs"
+      count: 3
+      title: Recent Posts
+      enable: true
+      disableFeaturedImage: false
+    socialNetworks:
+      github: https://github.com/txleev
+      linkedin: https://linkedin.com/in/nursultan-tuleev-9a1bb2198/
+      # telegram: https://twitter.com
+
+  # List pages like blogs and posts
+  listPages:
+    disableFeaturedImage: false
+
+  # Single pages like blog and post
+  singlePages:
+    socialShare: true
+    readTime:
+      enable: true
+      content: "min read"
+    scrollprogress:
+      enable: true
+    tags:
+      openInNewTab: true
+
+  # For translations
+  terms:
+    read: "Read"
+    toc: "Table Of Contents"
+    copyright: "Nursultan T."
+    pageNotFound: "Page not found"
+    emailText: "Check out this site"
+
+  datesFormat:
+    article: "Jan 2, 2006"
+    articleList: "Jan 2, 2006"
+    articleRecent: "Jan 2, 2006"
+
+  #customScripts: -| # You can add custom scripts which will be added before </body> tag
+  #  <script type="text/javascript"><!-- any script here --></script>
